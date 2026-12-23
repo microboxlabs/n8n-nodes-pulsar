@@ -8,6 +8,7 @@ import {
     Themed,
 } from "n8n-workflow";
 import { Client, ProducerConfig } from "pulsar-client";
+import { clientConfig } from "./clientConfig";
 
 
 export class PulsarPublish implements INodeType {
@@ -161,7 +162,7 @@ export class PulsarPublish implements INodeType {
 
         const credentials = await this.getCredentials("pulsarApi");
         const client = new Client({
-            serviceUrl: credentials.serviceUrl as string,
+            ...clientConfig(credentials),
             operationTimeoutSeconds: 30,
         });
 
