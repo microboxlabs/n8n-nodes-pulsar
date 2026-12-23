@@ -36,6 +36,18 @@ export class PulsarApi implements ICredentialType {
                 { name: 'Athenz', value: 'athenz' },
             ],
             default: 'none',
+        },
+        {
+            displayName: 'Token',
+            name: 'token',
+            type: 'string',
+            typeOptions: { password: true },
+            default: '',
+            displayOptions: {
+                show: {
+                    authentication: ['token', 'jwt'],
+                },
+            },
         }
     ];
 }

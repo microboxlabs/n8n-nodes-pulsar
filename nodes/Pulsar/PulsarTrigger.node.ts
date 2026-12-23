@@ -1,5 +1,6 @@
 import { IDataObject, INodeType, INodeTypeDescription, ITriggerFunctions, ITriggerResponse } from 'n8n-workflow';
 import { Client, Consumer, ConsumerConfig, SubscriptionType } from 'pulsar-client';
+import { clientConfig } from './clientConfig';
 
 export class PulsarTrigger implements INodeType {
     description: INodeTypeDescription = {
@@ -165,7 +166,7 @@ export class PulsarTrigger implements INodeType {
             ...options
         };
 
-        const client = new Client({ serviceUrl: credentials.serviceUrl as string });
+        const client = new Client(clientConfig(credentials));
         let consumer: Consumer;
         const startConsumer = async () => {
             if (consumer) {
